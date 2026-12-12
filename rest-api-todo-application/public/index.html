@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>TaskFlow — To-Do</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✓</span> TaskFlow</a>
+      <span class="api-status"><span class="status-dot"></span> REST API connected</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="hero-copy">A simple space to plan your day, stay focused, and get things done.</p>
+    </section>
+
+    <section class="stats" aria-label="Task summary">
+      <div class="stat-card"><span class="stat-label">ALL TASKS</span><strong id="totalCount">0</strong></div>
+      <div class="stat-card"><span class="stat-label">IN PROGRESS</span><strong id="activeCount">0</strong></div>
+      <div class="stat-card"><span class="stat-label">COMPLETED</span><strong id="doneCount">0</strong></div>
+    </section>
+
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">TASK MANAGER</p><h2>Your tasks</h2></div>
+        <span class="today" id="todayLabel"></span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input id="titleInput" type="text" placeholder="What needs to be done?" maxlength="120" required aria-label="Task title">
+        <input id="descriptionInput" type="text" placeholder="Add a short note (optional)" maxlength="500" aria-label="Task description">
+        <div class="form-bottom">
+          <label class="date-label">Due date <input id="dueDateInput" type="date"></label>
+          <button class="primary-btn" type="submit"><span>＋</span> Add task</button>
+        </div>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all">All tasks</button>
+        <button class="filter-btn" data-filter="active">In progress</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite">
+        <div class="empty-state"><div class="empty-icon">✦</div><h3>Loading your tasks…</h3></div>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <footer>Built with Node.js · Express · MongoDB · REST API</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
